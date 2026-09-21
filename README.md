@@ -1,10 +1,65 @@
 # Previsão de Diabetes com Machine Learning
 
-Projeto de portfólio de Data Science e Machine Learning para previsão de diabetes utilizando o dataset Pima Indians Diabetes. O pipeline completo cobre desde o pré-processamento dos dados até a visualização dos resultados em um dashboard interativo no Power BI integrado com o modelo treinado via script Python.
+Este projeto demonstra a aplicação de **Machine Learning supervisionado a dados clínicos** para estimar a probabilidade de um paciente apresentar diabetes a partir de características como glicose, IMC, idade, pressão arterial e histórico familiar.
+
+A ideia fundamental do projeto é transformar **dados clínicos em uma previsão de risco**, utilizando algoritmos de classificação capazes de identificar padrões associados à presença ou ausência de diabetes. Para isso, o projeto percorre todo o fluxo de um problema real de Data Science: preparação e análise dos dados, tratamento de inconsistências, balanceamento das classes, treinamento de diferentes modelos, comparação de desempenho, seleção e otimização do modelo final e, por fim, disponibilização das previsões para análise.
+
+O projeto utiliza o **Pima Indians Diabetes Dataset**, no qual cada registro representa uma paciente e contém características clínicas associadas a um resultado conhecido (`Outcome`), indicando a presença ou ausência de diabetes. A partir desses dados, o modelo aprende relações entre as características de entrada e o resultado observado, permitindo posteriormente gerar uma **classificação e uma probabilidade estimada de diabetes para novos registros**.
+
+## O que o projeto busca
+
+O objetivo principal não é apenas obter a maior acurácia possível, mas demonstrar um **processo completo de construção e avaliação de um modelo de classificação**.
+
+Entre os principais objetivos estão:
+
+- Investigar e preparar adequadamente os dados antes do treinamento;
+- Identificar problemas de qualidade, como valores ausentes representados por zeros;
+- Analisar a distribuição das variáveis e possíveis outliers;
+- Lidar com o desbalanceamento entre pacientes diabéticas e não diabéticas;
+- Comparar diferentes algoritmos de classificação utilizando uma métrica adequada ao problema;
+- Otimizar o modelo com melhor desempenho;
+- Avaliar não apenas quantas previsões estão corretas, mas também a capacidade do modelo de identificar pacientes com diabetes;
+- Transformar as previsões do modelo em informações visuais e interpretáveis por meio de um dashboard.
+
+## O que o projeto entrega
+
+Ao final do pipeline, o projeto entrega três componentes principais:
+
+### 1. Modelo de Machine Learning treinado
+
+Após a comparação entre seis algoritmos, o **Random Forest** apresentou o maior ROC-AUC médio na validação cruzada e foi selecionado para a etapa de otimização e avaliação final.
+
+O modelo treinado é armazenado para que possa ser reutilizado sem a necessidade de realizar todo o processo de treinamento novamente.
+
+### 2. Sistema de predição para novos dados
+
+O script `predict.py` utiliza o modelo e o `StandardScaler` previamente treinados para processar os dados e gerar, para cada registro:
+
+- `Predicao` — classificação prevista pelo modelo;
+- `Probabilidade_Diabetes` — probabilidade estimada de pertencimento à classe diabetes;
+- `Faixa_Risco` — categorização da probabilidade para facilitar a interpretação.
+
+Dessa forma, o resultado deixa de ser apenas uma saída técnica do algoritmo e passa a representar uma informação que pode ser analisada posteriormente.
+
+### 3. Dashboard interativo no Power BI
+
+As previsões geradas pelo modelo são integradas ao **Power BI**, permitindo explorar os resultados de diferentes perspectivas.
+
+O dashboard apresenta informações gerais sobre os pacientes, distribuição das faixas de risco, relação entre características clínicas e risco estimado, comportamento do risco por idade e o desempenho do próprio modelo.
+
+Assim, o projeto estabelece uma conexão entre **Machine Learning, análise de dados e Business Intelligence**, levando o resultado do modelo desde o treinamento em Python até uma interface visual para exploração dos resultados.
+
+> **Importante:** este projeto possui finalidade acadêmica e de portfólio. As probabilidades e classificações produzidas pelo modelo representam resultados estatísticos obtidos a partir do dataset utilizado e **não constituem diagnóstico médico nem devem ser utilizadas isoladamente para decisões clínicas**.
 
 ---
 
 ## Resultados
+
+A comparação dos modelos foi realizada utilizando **ROC-AUC em validação cruzada de 10 folds**, permitindo avaliar a capacidade dos algoritmos de distinguir pacientes com e sem diabetes em diferentes divisões dos dados de treinamento.
+
+O Random Forest apresentou o maior ROC-AUC médio entre os seis algoritmos avaliados e, por isso, foi selecionado para a etapa de otimização com `GridSearchCV`.
+
+### Comparação dos modelos
 
 | Modelo | ROC-AUC (cross-validation) |
 |---|---|
@@ -15,7 +70,9 @@ Projeto de portfólio de Data Science e Machine Learning para previsão de diabe
 | Naive Bayes | 0.822 |
 | Árvore de Decisão | 0.740 |
 
-**Métricas do modelo final (Random Forest) no conjunto de teste:**
+### Métricas do modelo final
+
+Após a otimização, o Random Forest foi avaliado em um conjunto de teste separado, permitindo medir seu desempenho sobre dados que não participaram do treinamento.
 
 | Métrica | Valor |
 |---|---|
@@ -23,6 +80,10 @@ Projeto de portfólio de Data Science e Machine Learning para previsão de diabe
 | Recall (diabéticos) | 72% |
 | ROC-AUC | 0.903 |
 | F1-Score (diabéticos) | 0.67 |
+
+O **recall de 72% para a classe diabética** indica que o modelo identificou 72% dos casos positivos presentes no conjunto de teste. Essa métrica é particularmente relevante neste contexto porque permite observar quantos dos casos de diabetes conhecidos foram corretamente identificados pelo modelo.
+
+A combinação dessas métricas fornece uma visão mais completa do comportamento do classificador do que a acurácia isoladamente, especialmente em um problema no qual os erros de classificação entre as duas classes possuem características diferentes.
 
 ---
 
